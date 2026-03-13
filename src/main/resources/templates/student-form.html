@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Student</title>
+    <link rel="stylesheet" th:href="@{/css/form-style.css}">
+</head>
+<body>
+    <div class="form-container">
+        <h1 th:if="${formMode == 'edit'}">Edit student info</h1>
+        <h1 th:if="${formMode == 'add'}">Add new student info</h1>
+        <form th:action="@{'/student/save'}" method="post" th:object="${student}">
+            <div class="form-group">
+                <label for="id">ID</label>
+                <div class="input-area">
+                    <div class="err-input" th:if="${errAddStudent}"
+                        th:text="${errAddStudent}"></div>
+                    <div class="err-input" th:errors="*{id}"></div>
+                    <!--th:field <=> th:name + th:value-->
+                    <input type="text" id="id" th:field="*{id}"
+                           th:readonly="${formMode == 'edit'}"
+                           th:style="${formMode == 'edit' ? 'color: lightgray;' : 'color: black;'}"
+                    >
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="name">Name</label>
+                <div class="input-area">
+                    <div class="err-input" th:errors="*{name}"></div>
+                    <input type="text" id="name" th:field="*{name}">
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="yob">Year of Birth</label>
+                <div class="input-area">
+                    <div class="err-input" th:errors="*{yob}"></div>
+                    <input type="text" id="yob" th:field="*{yob}">
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="gpa">GPA</label>
+                <div class="input-area">
+                    <div class="err-input" th:errors="*{gpa}"></div>
+                    <input type="text" id="gpa" th:field="*{gpa}">
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="major">Major</label>
+                <!--Option sẽ hiển thị name của major, Sau khi người dùng chọn sẽ trả về value là id của major, và
+                id đó sẽ được lưu vào cột majorId của student thông qua lệnh th:field="*{major.id}" trên select-->
+                <select id="major" th:field="${student.major.id}">
+                    <option th:each="m : ${majors}"
+                                th:text="${m.name}"
+                                th:value="${m.id}">Kỹ thuật phần mềm</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <button type="submit">Save</button>
+            </div>
+            <!--Submit formMode ngược lại cho controller để biết đang thêm hay sửa-->
+            <input type="hidden" th:value="${formMode}" name="formMode">
+        </form>
+    </div>
+
+</body>
+</html>
